@@ -1,0 +1,19 @@
+<%# GalleryBlock partial %>
+<div class="ae-block ae-block--gallery ae-gallery--cols-<%= block.columns %>"
+     id="ae-block-<%= block.block_id %>">
+  <div class="ae-gallery__grid">
+    <% Array(block.images).each do |img| %>
+      <figure class="ae-gallery__item">
+        <img src="<%= img['url'] %>"
+             alt="<%= img['alt'] || '' %>"
+             loading="lazy">
+        <% if img['caption'].present? %>
+          <figcaption><%= img['caption'] %></figcaption>
+        <% end %>
+      </figure>
+    <% end %>
+  </div>
+  <% if block.caption.present? %>
+    <p class="ae-gallery__caption"><%= block.caption %></p>
+  <% end %>
+</div>

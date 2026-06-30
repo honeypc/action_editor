@@ -1,0 +1,6 @@
+<%# HeadingBlock partial %>
+<div class="ae-block ae-block--heading" id="ae-block-<%= block.block_id %>">
+  <<%= block.level %><%= block.anchor.present? ? %( id="#{block.anchor}") : "" %>>
+    <%= block.text %>
+  </<%= block.level %>>
+</div>

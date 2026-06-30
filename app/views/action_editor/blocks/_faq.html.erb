@@ -1,0 +1,14 @@
+<%# FaqBlock partial %>
+<div class="ae-block ae-block--faq" id="ae-block-<%= block.block_id %>">
+  <% if block.heading.present? %>
+    <h2 class="ae-faq__heading"><%= block.heading %></h2>
+  <% end %>
+  <div class="ae-faq__list">
+    <% Array(block.items).each_with_index do |item, idx| %>
+      <details class="ae-faq__item">
+        <summary class="ae-faq__question"><%= item['question'] %></summary>
+        <div class="ae-faq__answer"><%= item['answer'] %></div>
+      </details>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<%# PricingBlock partial %>
+<div class="ae-block ae-block--pricing" id="ae-block-<%= block.block_id %>">
+  <% if block.heading.present? %>
+    <h2 class="ae-pricing__heading"><%= block.heading %></h2>
+    <% if block.subtext.present? %><p class="ae-pricing__subtext"><%= block.subtext %></p><% end %>
+  <% end %>
+  <div class="ae-pricing__plans">
+    <% Array(block.plans).each do |plan| %>
+      <div class="ae-pricing__plan<%= ' ae-pricing__plan--highlighted' if plan['highlighted'] %>">
+        <h3 class="ae-pricing__plan-name"><%= plan['name'] %></h3>
+        <div class="ae-pricing__plan-price">
+          <span class="ae-pricing__currency"><%= block.currency %></span>
+          <span class="ae-pricing__amount"><%= plan['price'] %></span>
+          <span class="ae-pricing__period">/<%= block.period %></span>
+        </div>
+        <% if plan['description'].present? %>
+          <p class="ae-pricing__plan-desc"><%= plan['description'] %></p>
+        <% end %>
+        <ul class="ae-pricing__features">
+          <% Array(plan['features']).each do |feature| %>
+            <li><%= feature %></li>
+          <% end %>
+        </ul>
+        <% if plan['cta_text'].present? %>
+          <a href="<%= plan['cta_url'] %>" class="ae-btn ae-btn--primary ae-btn--full"><%= plan['cta_text'] %></a>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

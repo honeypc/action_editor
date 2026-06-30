@@ -1,0 +1,15 @@
+<%# QuoteBlock partial %>
+<div class="ae-block ae-block--quote" id="ae-block-<%= block.block_id %>">
+  <blockquote>
+    <%= block.content&.to_html&.html_safe %>
+    <% if block.citation.present? %>
+      <cite>
+        <% if block.cite_url.present? %>
+          <a href="<%= block.cite_url %>" rel="noopener noreferrer"><%= block.citation %></a>
+        <% else %>
+          <%= block.citation %>
+        <% end %>
+      </cite>
+    <% end %>
+  </blockquote>
+</div>

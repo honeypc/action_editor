@@ -1,0 +1,19 @@
+<%# ContainerBlock partial — multi-column nested blocks %>
+<div class="ae-block ae-block--container ae-container--cols-<%= block.columns %> ae-container--gap-<%= block.gap %>"
+     id="ae-block-<%= block.block_id %>">
+  <div class="ae-container__grid">
+    <% block.nested_block_collections.each_with_index do |column, idx| %>
+      <div class="ae-container__column ae-container__column--<%= idx + 1 %>">
+        <% column.blocks.each do |nested_block| %>
+          <%=
+            begin
+              renderer.render_block(nested_block)
+            rescue => e
+              content_tag(:div, "Block error: #{e.message}", class: "ae-block-error")
+            end
+          %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

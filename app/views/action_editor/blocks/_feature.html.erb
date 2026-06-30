@@ -1,0 +1,20 @@
+<%# FeatureBlock partial %>
+<div class="ae-block ae-block--feature" id="ae-block-<%= block.block_id %>">
+  <% if block.heading.present? %>
+    <h2 class="ae-feature__heading"><%= block.heading %></h2>
+  <% end %>
+  <div class="ae-feature__grid">
+    <% Array(block.features).each do |item| %>
+      <div class="ae-feature__item">
+        <% if item['icon'].present? %>
+          <span class="ae-feature__icon"><%= item['icon'] %></span>
+        <% end %>
+        <h3 class="ae-feature__title"><%= item['title'] %></h3>
+        <p class="ae-feature__desc"><%= item['description'] %></p>
+        <% if item['link'].present? %>
+          <a href="<%= item['link'] %>" class="ae-feature__link">Learn more</a>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

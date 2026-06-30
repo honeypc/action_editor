@@ -1,0 +1,18 @@
+<%# ImageBlock partial %>
+<% img = block.image || {} %>
+<div class="ae-block ae-block--image" id="ae-block-<%= block.block_id %>">
+  <figure>
+    <% if block.link.present? %>
+      <a href="<%= block.link %>" rel="noopener noreferrer">
+    <% end %>
+    <img src="<%= img['url'] %>"
+         alt="<%= block.alt || img['alt'] || '' %>"
+         <% if block.width %> width="<%= block.width %>"<% end %>
+         <% if block.height %> height="<%= block.height %>"<% end %>
+         loading="lazy">
+    <% if block.link.present? %></a><% end %>
+    <% if block.caption.present? %>
+      <figcaption><%= block.caption %></figcaption>
+    <% end %>
+  </figure>
+</div>

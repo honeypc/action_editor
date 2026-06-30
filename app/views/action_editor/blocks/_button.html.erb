@@ -1,0 +1,11 @@
+<%# ButtonBlock partial %>
+<div class="ae-block ae-block--button ae-block--align-<%= block.align %>"
+     id="ae-block-<%= block.block_id %>">
+  <a href="<%= block.url %>"
+     class="ae-btn ae-btn--<%= block.variant %> ae-btn--<%= block.size %>"
+     target="<%= block.target %>"
+     <%= block.target == "_blank" ? 'rel="noopener noreferrer"' : "" %>>
+    <% if block.icon.present? %><span class="ae-btn__icon"><%= block.icon %></span><% end %>
+    <%= block.text %>
+  </a>
+</div>

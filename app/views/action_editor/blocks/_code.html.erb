@@ -1,0 +1,7 @@
+<%# CodeBlock partial — syntax highlighted %>
+<div class="ae-block ae-block--code" id="ae-block-<%= block.block_id %>">
+  <% if block.filename.present? %>
+    <div class="ae-code__filename"><%= block.filename %></div>
+  <% end %>
+  <pre class="ae-code__pre" data-language="<%= block.language %>"><code class="ae-code__code language-<%= block.language %>"><%= h(block.code) %></code></pre>
+</div>

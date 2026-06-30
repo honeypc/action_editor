@@ -1,0 +1,7 @@
+<%# ActionEditor — Document partial %>
+<%# Iterates all blocks and renders each via the partial renderer %>
+<div class="action-editor-document" data-action-editor-document>
+  <% document.blocks.each do |block| %>
+    <%= renderer.render_block(block) %>
+  <% end %>
+</div>

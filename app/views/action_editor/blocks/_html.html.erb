@@ -1,0 +1,7 @@
+<%# HtmlBlock partial — HTML is sanitized before output %>
+<%
+  sanitized = ActionEditor::RichText::Sanitizer.sanitize(block.html.to_s)
+%>
+<div class="ae-block ae-block--html" id="ae-block-<%= block.block_id %>">
+  <%= sanitized.html_safe %>
+</div>

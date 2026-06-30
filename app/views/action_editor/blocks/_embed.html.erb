@@ -1,0 +1,19 @@
+<%# EmbedBlock partial %>
+<div class="ae-block ae-block--embed ae-embed--<%= block.aspect %>"
+     id="ae-block-<%= block.block_id %>">
+  <div class="ae-embed__wrapper">
+    <% if block.html.present? %>
+      <%= block.html.html_safe %>
+    <% else %>
+      <iframe src="<%= block.url %>"
+              <%= block.width ? %(width="#{block.width}") : "" %>
+              <%= block.height ? %(height="#{block.height}") : "" %>
+              frameborder="0"
+              allowfullscreen
+              loading="lazy"></iframe>
+    <% end %>
+  </div>
+  <% if block.caption.present? %>
+    <p class="ae-embed__caption"><%= block.caption %></p>
+  <% end %>
+</div>

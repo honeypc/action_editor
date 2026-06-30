@@ -1,0 +1,24 @@
+<%# HeroBlock partial %>
+<section class="ae-block ae-block--hero ae-hero--<%= block.align %> ae-hero--<%= block.theme %>"
+         id="ae-block-<%= block.block_id %>">
+  <% img = block.image %>
+  <% if img %>
+    <div class="ae-hero__bg" style="background-image:url('<%= img['url'] %>')">
+      <% if block.overlay %><div class="ae-hero__overlay"></div><% end %>
+    </div>
+  <% end %>
+  <div class="ae-hero__content">
+    <h1 class="ae-hero__title"><%= block.title %></h1>
+    <% if block.subtitle.present? %>
+      <div class="ae-hero__subtitle"><%= block.subtitle&.to_html&.html_safe %></div>
+    <% end %>
+    <div class="ae-hero__actions">
+      <% if block.cta_text.present? && block.cta_url.present? %>
+        <a href="<%= block.cta_url %>" class="ae-btn ae-btn--primary"><%= block.cta_text %></a>
+      <% end %>
+      <% if block.cta_text_2.present? && block.cta_url_2.present? %>
+        <a href="<%= block.cta_url_2 %>" class="ae-btn ae-btn--secondary"><%= block.cta_text_2 %></a>
+      <% end %>
+    </div>
+  </div>
+</section>

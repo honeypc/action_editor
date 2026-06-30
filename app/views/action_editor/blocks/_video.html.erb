@@ -1,0 +1,25 @@
+<%# VideoBlock partial %>
+<div class="ae-block ae-block--video" id="ae-block-<%= block.block_id %>">
+  <% if block.provider == "youtube" || block.provider == "vimeo" %>
+    <div class="ae-video__embed">
+      <iframe src="<%= block.url %>"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              loading="lazy"></iframe>
+    </div>
+  <% else %>
+    <video
+      src="<%= block.url %>"
+      <% poster = block.poster&.fetch('url', nil) %>
+      <%= poster ? %(poster="#{poster}") : "" %>
+      <%= "autoplay" if block.autoplay %>
+      <%= "loop"     if block.loop %>
+      <%= "muted"    if block.muted %>
+      controls>
+    </video>
+  <% end %>
+  <% if block.caption.present? %>
+    <p class="ae-video__caption"><%= block.caption %></p>
+  <% end %>
+</div>
